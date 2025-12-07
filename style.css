@@ -1,0 +1,251 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #000;
+  max-width: 100%;
+  min-height: 100vh;
+  font-family: monospace, sans-serif;
+  overflow: hidden;
+  position: relative;
+}
+
+.side-effect::before {
+  content: "";
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, #1af0ff44, transparent 70%);
+  top: -200px;
+  left: -150px;
+  filter: blur(80px);
+}
+.side-effect::after {
+  content: "";
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  right: -200px;
+  bottom: -150px;
+  background: radial-gradient(circle, #ff288a33, transparent 70%);
+  filter: blur(80px);
+}
+.side-effect::before,
+.side-effect::after {
+  animation: glowMove 8s infinite alternate ease-in-out;
+}
+
+@keyframes glowMove {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(50px, -50px) scale(1.2);
+  }
+}
+
+.glass-bg {
+  position: absolute;
+  width: 850px;
+  height: 450px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 40px;
+  backdrop-filter: blur(40px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 80px rgba(255, 255, 255, 0.06),
+    inset 0 0 40px rgba(255, 255, 255, 0.05);
+  animation: float 6s infinite ease-in-out;
+}
+
+@keyframes float {
+  0% {
+    transform: translate(-50%, -50%) rotate(-8deg) translateY(0);
+  }
+  50% {
+    transform: translate(-50%, -50%) rotate(-8deg) translateY(-20px);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(-8deg) translateY(0);
+  }
+}
+/* ///////////////////////////////////////////////// */
+/* sing up card  */
+
+.singup-card {
+  position: relative;
+  width: 380px;
+  padding: 32px 40px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 25px;
+  backdrop-filter: blur(25px);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.25),
+    inset 0 0 20px rgba(255, 255, 255, 0.08);
+  animation: float 6s infinite ease-in-out, fadeUp 0.6s ease forwards;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* h2 card */
+.singup-card h2 {
+  color: #ffffff;
+  font-size: 32px;
+  text-align: center;
+  font-weight: 700;
+  margin-bottom: 40px;
+  font-family: "Josefin Sans", sans-serif;
+}
+
+/* user input */
+.user-input {
+  position: relative;
+  width: 100%;
+  margin-bottom: 15px;
+
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35),
+    inset 0 0 10px rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+.user-input i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  color: #ffffffcc;
+}
+.user-input input {
+  width: 100%;
+  padding: 14px;
+  padding-left: 40px;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  color: #ffffff;
+}
+.user-input input::placeholder {
+  font-size: 15px;
+  color: #ffffff63;
+}
+
+/* Autofill fix */
+.user-input input:-webkit-autofill,
+.user-input input:-webkit-autofill:hover,
+.user-input input:-webkit-autofill:focus,
+.user-input input:-webkit-autofill:active {
+  -webkit-text-fill-color: #ffffff !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.user-terms {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 15px 0;
+  font-size: 14px;
+  color: #00ffe7; /* neon text */
+  user-select: none;
+  font-style: italic;
+}
+
+/* Hide default checkbox */
+.user-terms input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px;
+  height: 15px;
+  border: 2px solid #ffffff66;
+  border-radius: 4px;
+  position: relative;
+  cursor: pointer;
+  background-color: transparent;
+  transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.user-terms input[type="checkbox"]:hover {
+  border-color: #00ffe7;
+  box-shadow: 0 0 5px #00ffe7;
+}
+
+/* Checked state: background fill + glow */
+.user-terms input[type="checkbox"]:checked {
+  background: linear-gradient(90deg, #00ffe7, #706bff);
+  border-color: #00ffe7;
+  box-shadow: 0 0 8px #00ffe7;
+}
+
+/* Checkmark */
+.user-terms input[type="checkbox"]:checked::after {
+  content: "✔";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 12px;
+  color: #000; /* tick mark color */
+}
+
+/* button  */
+
+button[type="submit"] {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 10px;
+  font-size: 20px;
+  font-weight: bold;
+  font-family: "Josefin Sans", sans-serif;
+  cursor: pointer;
+  color: #000;
+  background: linear-gradient(90deg, #00ffe7, #00ffe5c7); /* neon gradient */
+  transition: all 0.3s ease;
+  /* box-shadow: 0 0 5px #00ffe550, 0 0 10px #6bd5ff5e; */
+  /* subtle neon glow */
+}
+
+/* Hover effect */
+button[type="submit"]:hover {
+  transform: scale(1.05);
+  box-shadow: 0px 10px 15px -6px #00ffe55e, 0px 10px 15px -6px #706bff4b;
+}
+
+button[type="submit"]:active {
+  transform: scale(1);
+  box-shadow: none;
+}
+
+/* footer */
+span {
+  display: block;
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+  color: #00ffe7; /* neon cyan */
+  opacity: 0.7; /* subtle look */
+  font-style: italic;
+  font-family: "Josefin Sans", sans-serif;
+}
